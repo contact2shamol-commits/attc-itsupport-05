@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asia Technical Training Center | IT Support Service Level 3 (Set 05)</title>
+    <!-- html2canvas for screenshot feature -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --secondary: #ccfbf1;
+            --bg-color: #f0fdfa;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #ea580c;
+            --border-color: #cbd5e1;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2vw 1rem;
+            font-size: 16px;
+        }
+
+        .container { max-width: 950px; margin: 0 auto; width: 100%; }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.1), 0 8px 10px -6px rgba(15, 118, 110, 0.1);
+            padding: clamp(1.5rem, 4vw, 3rem);
+            border: 1px solid #99f6e4;
+            width: 100%;
+        }
+
+        .hidden { display: none !important; }
+
+        .header-section { text-align: center; margin-bottom: 2.5rem; }
+        .header-section h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: #134e4a; margin-bottom: 0.5rem; font-weight: 800; }
+        .header-section p { color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.2rem); }
+
+        .info-bar {
+            background: var(--secondary); color: #0f766e; 
+            padding: 1.2rem; border-radius: 8px; margin-bottom: 1rem; 
+            text-align: center; font-weight: 700; font-size: clamp(1rem, 2vw, 1.15rem);
+            border: 1px dashed #5eead4;
+        }
+
+        .notice-bar {
+            background: #fffbeb; color: #b45309; 
+            padding: 1rem; border-radius: 8px; margin-bottom: 2rem; 
+            text-align: center; font-weight: 800; font-size: clamp(1rem, 2.5vw, 1.2rem);
+            border: 2px dashed #fcd34d;
+            box-shadow: 0 4px 6px rgba(251, 191, 36, 0.15);
+        }
+
+        .input-group { margin-bottom: 2rem; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: #0f172a; font-size: 1.1rem;}
+        .input-group input {
+            width: 100%; padding: 1rem; border: 2px solid var(--border-color);
+            border-radius: 8px; font-size: 1.1rem; transition: var(--transition);
+            background: #f8fafc;
+        }
+        .input-group input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 1rem 1.5rem; border: none; border-radius: 8px;
+            font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 700; cursor: pointer; transition: var(--transition);
+            width: 100%; gap: 8px; letter-spacing: 0.5px;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 6px -1px rgba(15, 118, 110, 0.3); }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 8px -1px rgba(15, 118, 110, 0.4); }
+        .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); margin-top: 1rem; }
+        .btn-outline:hover { background: var(--secondary); }
+        .btn-gold { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; border: none; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4); margin-bottom: 1rem;}
+        .btn-gold:hover { background: linear-gradient(135deg, #16a34a, #15803d); transform: translateY(-2px); }
+
+        /* Exam Interface & Progress */
+        .sticky-header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1rem, 3vw, 2rem); border-bottom: 2px solid #ccfbf1;
+            margin: -2.5rem -2.5rem 2rem -2.5rem; border-radius: var(--radius) var(--radius) 0 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; flex-wrap: wrap; gap: 10px; }
+        .timer { font-weight: 800; color: var(--danger); font-size: clamp(1.1rem, 2.5vw, 1.3rem); background: #fee2e2; padding: 0.4rem 1rem; border-radius: 30px; border: 1px solid #fca5a5; }
+        
+        .progress-container { width: 100%; background: #e2e8f0; border-radius: 10px; height: 10px; overflow: hidden; position: relative; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+        .progress-text { font-size: 0.95rem; font-weight: 700; color: var(--primary); margin-top: 0.5rem; text-align: right; }
+
+        .question-box {
+            background: #ffffff; border: 2px solid #f1f5f9;
+            border-radius: 10px; padding: clamp(1.2rem, 3vw, 2rem); margin-bottom: 1.5rem;
+            transition: var(--transition); position: relative;
+        }
+        .question-box:hover { border-color: #99f6e4; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.05); }
+        .question-box.unanswered { border-color: var(--danger); background: #fef2f2; animation: shake 0.5s; }
+        
+        .q-title { font-weight: 700; font-size: clamp(1.15rem, 2.5vw, 1.3rem); margin-bottom: 1.2rem; color: #0f172a; line-height: 1.5; }
+        
+        .option-label {
+            display: flex; align-items: center; padding: clamp(0.9rem, 2vw, 1.2rem);
+            border: 2px solid #e2e8f0; border-radius: 8px;
+            cursor: pointer; background: #f8fafc; margin-bottom: 0.8rem;
+            transition: var(--transition); font-weight: 600; font-size: clamp(1rem, 2vw, 1.1rem); color: #334155;
+        }
+        .option-label:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .option-label.selected { border-color: var(--primary); background: #f0fdfa; color: var(--primary-hover); }
+        .option-label input { margin-right: 1.2rem; transform: scale(1.4); accent-color: var(--primary); flex-shrink: 0;}
+
+        /* Result Section */
+        .score-card {
+            text-align: center; padding: clamp(1.5rem, 4vw, 3rem) 2rem; background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            border-radius: 12px; border: 2px solid #99f6e4; margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+        .status-badge {
+            display: inline-block; padding: 0.5rem 1.5rem; border-radius: 30px; font-weight: 800; font-size: 1.2rem;
+            margin-bottom: 1rem; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .status-pass { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
+        .status-fail { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+        .score-card h3 { font-size: clamp(3.5rem, 8vw, 5rem); color: var(--primary); line-height: 1; margin-bottom: 0.5rem; font-weight: 900; }
+
+        .explanation-box {
+            background: white; border: 1px solid var(--border-color); border-left: 6px solid var(--danger);
+            border-radius: 8px; padding: clamp(1.2rem, 3vw, 2rem); margin-bottom: 1.8rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .exp-q { font-weight: 800; margin-bottom: 1rem; font-size: 1.15rem; color: #0f172a; }
+        .exp-ans { margin-bottom: 0.6rem; font-size: 1.05rem; font-weight: 700; display: flex; align-items: flex-start; gap: 10px;}
+        .exp-wrong { color: #b91c1c; background: #fef2f2; padding: 0.8rem 1rem; border-radius: 6px; }
+        .exp-correct { color: #047857; background: #d1fae5; padding: 0.8rem 1rem; border-radius: 6px; }
+        .exp-details { margin-top: 1.5rem; padding: 1.2rem; background: #fffbeb; border-radius: 8px; border: 1px solid #fde68a; color: #92400e; font-size: 1.05rem; line-height: 1.7; font-weight: 500;}
+        
+        /* Leaderboard */
+        table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; background: #fff; border-radius: 8px; overflow: hidden; min-width: 500px;}
+        th, td { padding: 1.2rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background: #f1f5f9; font-weight: 800; color: #475569; text-transform: uppercase; font-size: 0.9rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #f8fafc; }
+
+        /* Certificate Wrapper */
+        #certificate-wrapper {
+            position: absolute; left: -9999px; top: 0; width: 900px; background: #ffffff; 
+            padding: 40px; box-sizing: border-box; text-align: center; border: 20px solid #0f766e; 
+            border-radius: 10px; font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Anti-Cheat Alert */
+        .anti-cheat-alert {
+            position: fixed; top: 20px; right: 20px; left: 20px; background: #dc2626; color: white;
+            padding: 15px 20px; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 15px rgba(220,38,38,0.4);
+            z-index: 9999; display: none; opacity: 0; transition: opacity 0.3s; text-align: center; font-size: 1.1rem;
+        }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        @media (min-width: 640px) {
+            .btn-group { display: flex; gap: 1rem; }
+            .btn-group .btn { width: auto; flex: 1; margin-top: 0; }
+            .anti-cheat-alert { left: auto; max-width: 400px; }
+        }
+
+        @media (min-width: 1200px) {
+            .container { max-width: 1000px; }
+            body { padding: 3rem 0; font-size: 18px; }
+            .card { padding: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cheat-warning" class="anti-cheat-alert">⚠️ তুমি পরীক্ষার ট্যাব পরিবর্তন করেছিলে! এটি রেকর্ড করা হয়েছে।</div>
+
+<div class="container">
+    <!-- Welcome Screen -->
+    <div id="screen-welcome" class="card">
+        <div class="header-section">
+            <h1>Asia Technical Training Center</h1>
+            <p>IT Support Service Level 3 - Assessment (Set 05)</p>
+        </div>
+        
+        <div class="info-bar">
+            ⏱ সময়: ৪৫ মিনিট &nbsp;|&nbsp; 📝 মোট প্রশ্ন: <span id="total-q-display">30</span>টি
+        </div>
+        
+        <div class="notice-bar">
+            📌 ১০০% কমপ্লিট করে রেজাল্টের স্ক্রিনশট বা সার্টিফিকেট আমাদের WhatsApp গ্রুপে পোস্ট করবেন!
+        </div>
+
+        <div class="input-group">
+            <label for="studentName">আপনার পুরো নাম লেখুন:</label>
+            <input type="text" id="studentName" placeholder="যেমন: Mohammad Ali Shamol" autocomplete="off">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="startExam()">🚀 পরীক্ষা শুরু করুন</button>
+            <button class="btn btn-outline" onclick="showLeaderboard()">🏆 লিডারবোর্ড</button>
+        </div>
+    </div>
+
+    <!-- Exam Screen -->
+    <div id="screen-exam" class="card hidden">
+        <div class="sticky-header">
+            <div class="header-top">
+                <div style="font-weight: 800; color: #0c4a6e; font-size: clamp(1.1rem, 2vw, 1.3rem);">👤 <span id="display-name"></span></div>
+                <div class="timer" id="timer-display">⏱ 45:00</div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-text">উত্তর দেওয়া হয়েছে: <span id="answered-count">0</span> / 30</div>
+        </div>
+
+        <form id="exam-form">
+            <div id="questions-container"></div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 2rem; padding: 1.2rem; font-size: 1.2rem;">✅ সম্পূর্ণ উত্তর জমা দিন</button>
+        </form>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="screen-result" class="card hidden">
+        <div class="header-section">
+            <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); color: #0f172a;"><span id="result-greeting"></span> <br><span id="result-name-display" style="color: var(--primary);"></span>!</h2>
+        </div>
+
+        <div class="score-card">
+            <div id="status-badge" class="status-badge">STATUS</div>
+            <h3 id="final-score-pct">0%</h3>
+            <p style="color: var(--text-muted); font-size: clamp(1.2rem, 2.5vw, 1.5rem); margin-top: 1rem; font-weight: 700;">সঠিক উত্তর: <span id="correct-answers-count" style="font-weight: 900; color: #0f172a;">0</span> / 30</p>
+            <p style="color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.2rem); margin-top: 0.5rem;">মোট সময় লেগেছে: <span id="time-taken-display" style="font-weight: 800;">00:00</span></p>
+            <p id="cheat-count-display" style="color: var(--danger); font-size: 1rem; font-weight: bold; margin-top: 15px; display: none; background: white; display: inline-block; padding: 5px 15px; border-radius: 20px;">ট্যাব পরিবর্তন করা হয়েছে: <span id="cheat-times">0</span> বার</p>
+        </div>
+
+        <!-- Download Certificate Button (Visible only on 100%) -->
+        <div id="download-btn-container" class="hidden" style="text-align: center; margin-bottom: 2.5rem; background: #f0fdfa; border: 2px dashed #14b8a6; padding: 2rem; border-radius: 12px;">
+            <p style="color: #0f766e; font-weight: 800; margin-bottom: 15px; font-size: 1.2rem;">🎉 ১০০% কমপ্লিট! নিচের বাটনে ক্লিক করে সার্টিফিকেটটি সেভ করুন এবং WhatsApp গ্রুপে পোস্ট করুন 👇</p>
+            <button class="btn btn-gold" onclick="downloadCertificate()" style="max-width: 400px; margin: 0 auto;">
+                📸 Download Certificate
+            </button>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: 2.5rem;">
+            <button class="btn btn-primary" onclick="showLeaderboard()">🏆 লিডারবোর্ড দেখুন</button>
+            <button class="btn btn-outline" onclick="location.reload()">🏠 হোমে ফিরে যান</button>
+        </div>
+
+        <div id="review-section" class="hidden">
+            <div style="background: var(--danger); color: white; padding: 1.2rem; border-radius: 8px; font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.25rem); margin-bottom: 1.8rem; text-align: center;">
+                ⚠️ ভুল উত্তরগুলোর বিস্তারিত রিভিউ
+            </div>
+            <div id="review-container"></div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="screen-leaderboard" class="card hidden">
+        <div class="header-section">
+            <h2 style="font-size: clamp(1.8rem, 4vw, 2.2rem); color: #0f172a;">🏆 টপ পারফর্মারস</h2>
+            <p>IT Support Service Level 3 (Set 05)</p>
+        </div>
+
+        <div style="overflow-x: auto; border-radius: 8px; border: 1px solid var(--border-color);">
+            <table style="min-width: 600px;">
+                <thead>
+                    <tr>
+                        <th>র‍্যাঙ্ক</th>
+                        <th>শিক্ষার্থীর নাম</th>
+                        <th>প্রাপ্ত স্কোর</th>
+                        <th>সময়</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <button class="btn btn-outline" onclick="location.reload()" style="max-width: 300px;">🏠 হোমে ফিরে যান</button>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Professional Certificate for html2canvas -->
+<div id="certificate-wrapper">
+    <div style="border: 2px solid #5eead4; padding: 50px; background: url('https://www.transparenttextures.com/patterns/cubes.png') #ffffff;">
+        <div style="font-size: 60px; margin-bottom: 15px;">🏆</div>
+        <h1 style="color: #134e4a; font-size: 42px; text-transform: uppercase; margin-bottom: 5px; font-weight: 900;">Certificate of Excellence</h1>
+        <p style="color: #475569; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;">Asia Technical Training Center</p>
+        
+        <div style="margin: 50px 0;">
+            <p style="color: #64748b; font-size: 18px; margin-bottom: 10px; letter-spacing: 1px;">PROUDLY PRESENTED TO</p>
+            <h2 id="cert-name" style="color: #0f172a; font-size: 40px; border-bottom: 3px solid #cbd5e1; display: inline-block; padding-bottom: 10px; font-style: italic;">Student Name</h2>
+        </div>
+        
+        <p style="color: #475569; font-size: 18px; line-height: 1.8; max-width: 650px; margin: 0 auto;">
+            For demonstrating outstanding knowledge and achieving a perfect <strong style="color: #0f766e; font-size: 22px;">100%</strong> score in the<br>
+            <span style="color: #0f766e; font-size: 24px; font-weight: 800; display: inline-block; margin-top: 10px;">IT Support Service Level 3 (Set 05)</span>
+        </p>
+        
+        <div style="margin-top: 70px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 40px;">
+            <div style="text-align: left; width: 200px;">
+                <p id="cert-date" style="font-weight: 800; color: #334155; font-size: 18px; margin-bottom: 5px;"></p>
+                <p style="color: #94a3b8; font-size: 14px; border-top: 2px solid #cbd5e1; padding-top: 8px; text-transform: uppercase; font-weight: 600;">Date of Completion</p>
+            </div>
+            <div style="text-align: center; width: 200px;">
+                <div style="width: 100px; height: 100px; border-radius: 50%; background: #0f766e; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px; margin: 0 auto 20px auto; border: 4px solid #ccfbf1;">100%</div>
+            </div>
+            <div style="text-align: right; width: 200px;">
+                <p style="font-weight: 800; color: #334155; font-size: 18px; margin-bottom: 5px; font-family: 'Courier New', Courier, monospace;">System Evaluated</p>
+                <p style="color: #94a3b8; font-size: 14px; border-top: 2px solid #cbd5e1; padding-top: 8px; text-transform: uppercase; font-weight: 600;">Authorized Signature</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 30 Questions extracted from Set# 05 and Short Questions
+    const quizData = [
+        { q: "Who can't be an appropriate source for workplace information?", options: ["Assessor", "HR department", "Co-workers", "Supervisors"], c: 0, exp: "'অ্যাসেসর' সাধারণত বাইরের পর্যবেক্ষক হন, তাই কর্মক্ষেত্রের দৈনন্দিন তথ্যের জন্য তিনি সঠিক উৎস নন। HR বা সুপারভাইজার সঠিক উৎস।" },
+        { q: "Which device helps convert hard copy to soft copy?", options: ["Scanner", "Printer", "Monitor", "Modem"], c: 0, exp: "স্ক্যানার (Scanner) ব্যবহার করে হার্ড কপি বা কাগজের ডকুমেন্টকে কম্পিউটারে ডিজিটাল ফাইলে (সফট কপি) রূপান্তর করা হয়।" },
+        { q: "The taskbar shows:", options: ["Recent documents", "Icons for open applications", "Page number", "Footnotes"], c: 1, exp: "উইন্ডোজের নিচের টাস্কবারে যেসব অ্যাপ বা প্রোগ্রাম ওপেন থাকে, সেগুলোর আইকন দেখায় যাতে সহজে এক অ্যাপ থেকে অন্য অ্যাপে যাওয়া যায়।" },
+        { q: "Which web browser is developed by Microsoft?", options: ["Microsoft Edge", "Mozilla Firefox", "Google Chrome", "Opera"], c: 0, exp: "উইন্ডোজ ওএসের সাথে মাইক্রোসফটের তৈরি নিজস্ব ব্রাউজার হলো 'Microsoft Edge'।" },
+        { q: "Which of these is considered a peripheral device?", options: ["Mouse", "CPU", "SSD/HDD", "RAM"], c: 0, exp: "পেরিফেরাল ডিভাইস বলতে সিস্টেম ইউনিটের বাইরের ডিভাইসগুলোকে বোঝায়, যেমন- মাউস, কীবোর্ড।" },
+        { q: "Which component is considered the 'brain' of the computer?", options: ["RAM", "Power Supply", "Hard Disk", "CPU"], c: 3, exp: "মানুষের মস্তিষ্কের মতো কম্পিউটারের সব প্রসেসিং ও সিদ্ধান্ত নেওয়ার কাজ করে CPU, তাই একে কম্পিউটারের 'ব্রেইন' বলা হয়।" },
+        { q: "Which of the following is a type of storage device?", options: ["Sound card", "Network interface card", "Solid-State Drive", "Power supply"], c: 2, exp: "Solid-State Drive (SSD) হলো একটি আধুনিক স্টোরেজ ডিভাইস যা ডেটা সেভ করে রাখতে ব্যবহৃত হয়।" },
+        { q: "Which component stores the BIOS settings and keeps the real-time clock running?", options: ["Processor", "RAM", "CMOS Battery", "Graphics Card"], c: 2, exp: "মাদারবোর্ডের CMOS ব্যাটারি মূলত বায়োস সেটিংস এবং পিসির টাইম/ডেট সেভ করে রাখে।" },
+        { q: "Partitioning and formatting the disk during OS installation is done to:", options: ["Make the computer louder", "Install antivirus software", "Delete all data permanently", "Organize storage space and prepare for the OS"], c: 3, exp: "OS ইনস্টল করার সময় ডিস্ক পার্টিশন ও ফরম্যাট করলে হার্ডডিস্কের স্পেস গুছিয়ে রাখা যায় এবং ফাইল সিস্টেম তৈরি হয়।" },
+        { q: "Following instruction manuals during installation/upgrade helps to:", options: ["Cause more errors", "Ensure correct procedures and avoid damage", "Make the process more complicated", "Reduce the need for drivers"], c: 1, exp: "ইনস্টলেশনের সময় ইনস্ট্রাকশন ম্যানুয়াল অনুসরণ করলে ভুল হওয়ার সম্ভাবনা কমে এবং হার্ডওয়্যার ড্যামেজ হওয়া থেকে রক্ষা পায়।" },
+        { q: "What is typically installed after the operating system?", options: ["User files", "Required drivers", "More RAM", "New computer case"], c: 1, exp: "ওএস (Operating System) ইনস্টল করার পর পিসির বিভিন্ন হার্ডওয়্যার (অডিও, গ্রাফিক্স) ঠিকমতো কাজ করানোর জন্য ড্রাইভার ইনস্টল করতে হয়।" },
+        { q: "Creating user accounts and setting passwords is part of:", options: ["Hardware installation", "Driver installation", "User management", "BIOS configuration"], c: 2, exp: "ইউজার অ্যাকাউন্ট এবং পাসওয়ার্ড সেট করা 'User management'-এর অংশ, যা কম্পিউটারের নিরাপত্তা নিশ্চিত করে।" },
+        { q: "What is the primary use of an RJ45 connector?", options: ["Transmitting electrical power", "Connecting Ethernet cables", "Transmitting internet signals", "Connecting telephone lines"], c: 1, exp: "নেটওয়ার্ক বা ইন্টারনেট সংযোগের জন্য ব্যবহৃত ইথারনেট (Ethernet) ক্যাবলের মাথায় RJ45 কানেক্টর লাগানো হয়।" },
+        { q: "Which of these is a possible solution for a network problem?", options: ["Ignoring the problem", "Replacing components", "Restarting the computer only", "Buying a new monitor"], c: 1, exp: "নেটওয়ার্ক সমস্যার একটি অন্যতম সমাধান হতে পারে নষ্ট বা ফল্টি কম্পোনেন্ট (যেমন- ক্যাবল বা সুইচ) পরিবর্তন (Replace) করা।" },
+        { q: "What happens when two devices on the same network have the same IP address?", options: ["Improved network stability", "IP address overloaded and decrease data transfer rates", "IP conflict, leading to network issues", "Data loss will be happened"], c: 2, exp: "একই নেটওয়ার্কে দুটি ডিভাইসের আইপি অ্যাড্রেস একই হয়ে গেলে 'IP conflict' তৈরি হয় এবং নেটওয়ার্ক সমস্যা দেখা দেয়।" },
+        { q: "What does DNS stand for?", options: ["Digital Network Service", "Domain Name System", "Data Naming Service", "Dynamic Network Server"], c: 1, exp: "DNS এর পূর্ণরূপ হলো Domain Name System, যা ডোমেইন নামকে আইপি অ্যাড্রেসে রূপান্তর করে।" },
+        { q: "Before collecting software for installation, it is important to follow:", options: ["Occupational Safety and Health (OSH) procedures", "Social media trends", "Marketing strategies", "Fashion guidelines"], c: 0, exp: "যেকোনো হার্ডওয়্যার বা সফটওয়্যার নিয়ে কাজের আগে পেশাগত স্বাস্থ্য ও নিরাপত্তা (OSH) নিয়মগুলো মানা উচিত।" },
+        { q: "A documented process to recover and restore business functions after a disruptive event is a:", options: ["Disaster recovery plan", "Network diagram", "Security policy", "Software license"], c: 0, exp: "কোনো বড় সিস্টেম ক্র্যাশ বা বিপর্যয়ের পর কীভাবে দ্রুত কাজ স্বাভাবিক অবস্থায় ফেরানো যাবে তার প্ল্যানকে 'Disaster recovery plan' বলে।" },
+        { q: "The design and structure of an operating system is its:", options: ["User interface", "File system", "OS architecture", "Device driver"], c: 2, exp: "একটি অপারেটিং সিস্টেমের ভেতরের গঠন এবং ডিজাইনকে OS architecture বলা হয়।" },
+        { q: "Before fixing a problem that requires repair or replacement, what needs to be calculated and approved?", options: ["The repair or replacement cost", "The amount of available storage", "The computer's speed", "The date of manufacture"], c: 0, exp: "কোনো পার্টস মেরামত বা পরিবর্তন করার আগে তার খরচ (Cost) হিসাব করে কর্তৃপক্ষের অনুমোদন নিতে হয়।" },
+        { q: "Write down two names of spreadsheet programs.", options: ["Microsoft Excel, Google Sheets", "MS Word, Notepad", "Photoshop, Illustrator", "Chrome, Firefox"], c: 0, exp: "Microsoft Excel এবং Google Sheets হলো সবচেয়ে জনপ্রিয় স্প্রেডশিট প্রোগ্রাম, যা হিসাব-নিকাশ ও ডেটা এনালাইসিসের কাজে ব্যবহৃত হয়।" },
+        { q: "Name a web-based service used for creating and editing documents online.", options: ["Google Docs", "MS Paint", "Adobe Premiere", "VLC Player"], c: 0, exp: "Google Docs হলো একটি ওয়েব-বেইজড সার্ভিস যেখানে ইন্টারনেটের মাধ্যমে অনলাইনে ডকুমেন্ট তৈরি ও এডিট করা যায়।" },
+        { q: "What is the purpose of a data center?", options: ["To sell computer hardware", "To store, manage, and process large amounts of data and applications in a secure environment", "To print documents", "To act as a customer care center"], c: 1, exp: "ডেটা সেন্টারে অনেকগুলো সার্ভার থাকে যা কোনো কোম্পানি বা সেবার বিশাল পরিমাণ ডেটা সিকিউরভাবে সেভ ও ম্যানেজ করে।" },
+        { q: "What does an AVO meter stand for?", options: ["Ampere, Voltage, Ohm meter", "Audio Video Output meter", "Active Voltage Oscillator", "Automatic Valve Operator"], c: 0, exp: "AVO মিটার (বা মাল্টিমিটার) দিয়ে বিদ্যুৎ প্রবাহের অ্যাম্পিয়ার, ভোল্টেজ এবং রেজিস্ট্যান্স বা ওহম মাপা হয়।" },
+        { q: "What is the benefit of following instruction manuals when installing or upgrading hardware/software?", options: ["It voids the warranty", "It helps avoid errors, ensures proper installation, and prevents damage to the system", "It slows down the computer", "It downloads viruses"], c: 1, exp: "ম্যানুয়াল ফলো করলে ভুল হওয়ার সম্ভাবনা থাকে না এবং সিস্টেম বা যন্ত্রপাতির কোনো ক্ষতি (Damage) হয় না।" },
+        { q: "What does WAN stand for?", options: ["Wide Area Network", "Wireless Area Network", "Web Access Node", "Wired Application Network"], c: 0, exp: "WAN এর পূর্ণরূপ হলো Wide Area Network, যা বড় ভৌগোলিক অঞ্চল বা বিভিন্ন শহর/দেশের মধ্যে নেটওয়ার্ক তৈরি করে।" },
+        { q: "What is an IP Addressing scheme?", options: ["A physical map of cables", "A structured way of assigning unique numbers to devices in a network so they can communicate with each other", "A method to boost CPU clock speed", "A firewall setting"], c: 1, exp: "IP অ্যাড্রেসিং হলো নেটওয়ার্কে থাকা প্রতিটি ডিভাইসকে একটি ইউনিক নম্বর দেওয়ার পদ্ধতি, যাতে তারা একে অপরের সাথে যোগাযোগ করতে পারে।" },
+        { q: "What type of software is collected based on user requirements?", options: ["Application software", "BIOS firmware", "System software", "Bootloaders"], c: 0, exp: "ব্যবহারকারীর দৈনন্দিন কাজের চাহিদা অনুযায়ী যে সফটওয়্যারগুলো ইনস্টল করা হয় (যেমন- ওয়ার্ড, এক্সেল, ফটোশপ), তাকে Application software বলে।" },
+        { q: "Name one method for creating an email backup plan.", options: ["Printing all emails", "Using cloud storage or exporting emails to a backup file (e.g., PST file)", "Deleting old emails", "Changing the email password"], c: 1, exp: "গুরুত্বপূর্ণ ইমেইল না হারানোর জন্য ক্লাউড স্টোরেজে ব্যাকআপ রাখা বা .PST ফাইলের মাধ্যমে এক্সপোর্ট করে পিসিতে রাখা একটি ভালো পদ্ধতি।" },
+        { q: "What is the first step in preparing for troubleshooting?", options: ["Reinstalling the OS", "Replacing the motherboard", "Identify and define the problem clearly", "Documenting the solution"], c: 2, exp: "যেকোনো আইটি সমস্যা সমাধানের (Troubleshooting) প্রথম ধাপই হলো সমস্যাটি আসলে কী, তা সঠিকভাবে খুঁজে বের করা (Identify the problem)।" }
+    ];
+
+    // Array Shuffling Logic
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    // Randomize the order of questions
+    shuffleArray(quizData);
+
+    const screenWelcome = document.getElementById('screen-welcome');
+    const screenExam = document.getElementById('screen-exam');
+    const screenResult = document.getElementById('screen-result');
+    const screenLeaderboard = document.getElementById('screen-leaderboard');
+    
+    let studentName = "";
+    const TOTAL_TIME = 45 * 60; // 45 minutes
+    let timeRemaining = TOTAL_TIME;
+    let timerInterval;
+    
+    // Logic: Anti-Cheat System (Tab Switching tracking)
+    let cheatCount = 0;
+    let isExamRunning = false;
+
+    document.addEventListener("visibilitychange", () => {
+        if (isExamRunning && document.hidden) {
+            cheatCount++;
+            const alertBox = document.getElementById('cheat-warning');
+            alertBox.style.display = 'block';
+            setTimeout(() => alertBox.style.opacity = '1', 10);
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.style.display = 'none', 300);
+            }, 4000);
+        }
+    });
+
+    function startExam() {
+        const nameInput = document.getElementById('studentName');
+        studentName = nameInput.value.trim();
+        
+        if (!studentName) {
+            nameInput.style.borderColor = "var(--danger)";
+            alert("পরীক্ষা শুরু করতে আপনার পুরো নাম লিখতে হবে!");
+            return;
+        }
+
+        document.getElementById('display-name').innerText = studentName;
+        renderQuestions();
+        updateProgress(); 
+        
+        screenWelcome.classList.add('hidden');
+        screenExam.classList.remove('hidden');
+        window.scrollTo(0, 0);
+        
+        timeRemaining = TOTAL_TIME;
+        isExamRunning = true;
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+        timeRemaining--;
+        const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+        const s = (timeRemaining % 60).toString().padStart(2, '0');
+        document.getElementById('timer-display').innerText = `⏱ ${m}:${s}`;
+        
+        if (timeRemaining <= 300) { 
+            document.getElementById('timer-display').style.background = "#fee2e2";
+            document.getElementById('timer-display').style.color = "#b91c1c";
+            document.getElementById('timer-display').style.borderColor = "#ef4444";
+        }
+        
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            isExamRunning = false;
+            alert("সময় শেষ! খাতা স্বয়ংক্রিয়ভাবে জমা দেওয়া হচ্ছে।");
+            submitExam(new FormData(document.getElementById('exam-form')));
+        }
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        let html = "";
+        
+        quizData.forEach((item, index) => {
+            // Further Logic: Shuffle options inside questions
+            let options = item.options.map((opt, i) => ({text: opt, originalIndex: i}));
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            html += `
+            <div class="question-box" id="q-box-${index}">
+                <div class="q-title"><span style="color:var(--primary); font-weight:900; font-size: clamp(1.2rem, 3vw, 1.4rem);">Q${index + 1}.</span> ${item.q}</div>
+                <div class="options-wrapper">
+                    ${options.map((opt) => `
+                        <label class="option-label" onclick="selectOption(this, ${index})">
+                            <input type="radio" name="q${index}" value="${opt.originalIndex}" onchange="updateProgress()">
+                            <span>${opt.text}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function selectOption(label, qIndex) {
+        const box = document.getElementById(`q-box-${qIndex}`);
+        box.classList.remove('unanswered'); 
+        
+        const allLabels = box.querySelectorAll('.option-label');
+        allLabels.forEach(l => l.classList.remove('selected'));
+        
+        label.classList.add('selected');
+        label.querySelector('input').checked = true;
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const totalQuestions = quizData.length;
+        const answeredCount = document.querySelectorAll('input[type="radio"]:checked').length;
+        const percentage = (answeredCount / totalQuestions) * 100;
+        
+        document.getElementById('progress-bar').style.width = percentage + "%";
+        document.getElementById('answered-count').innerText = answeredCount;
+    }
+
+    document.getElementById('exam-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(this);
+        let firstUnanswered = -1;
+
+        for (let i = 0; i < quizData.length; i++) {
+            if (!formData.has(`q${i}`)) {
+                if (firstUnanswered === -1) firstUnanswered = i;
+                document.getElementById(`q-box-${i}`).classList.add('unanswered');
+            }
+        }
+
+        if (firstUnanswered !== -1) {
+            alert("আপনি কিছু প্রশ্নের উত্তর দেননি! লাল চিহ্নিত প্রশ্নগুলো চেক করুন।");
+            document.getElementById(`q-box-${firstUnanswered}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        if (confirm("আপনি কি নিশ্চিত যে সম্পূর্ণ পরীক্ষা জমা দিতে চান?")) {
+            clearInterval(timerInterval);
+            isExamRunning = false;
+            submitExam(formData);
+        }
+    });
+
+    function submitExam(formData) {
+        let score = 0;
+        let reviewHTML = "";
+        let wrongAnswersCount = 0;
+
+        quizData.forEach((item, index) => {
+            const userAnswerStr = formData.get(`q${index}`);
+            const userAnswer = userAnswerStr ? parseInt(userAnswerStr) : -1;
+
+            if (userAnswer === item.c) {
+                score++;
+            } else {
+                wrongAnswersCount++;
+                const givenAnsText = userAnswer !== -1 ? item.options[userAnswer] : "উত্তর দেওয়া হয়নি";
+                
+                reviewHTML += `
+                <div class="explanation-box">
+                    <div class="exp-q">Q${index + 1}. ${item.q}</div>
+                    <div class="exp-ans exp-wrong"><span>❌</span> <span>আপনার উত্তর: ${givenAnsText}</span></div>
+                    <div class="exp-ans exp-correct"><span>✅</span> <span>সঠিক উত্তর: ${item.options[item.c]}</span></div>
+                    <div class="exp-details">💡 <b>কেন এটি সঠিক?</b><br>${item.exp}</div>
+                </div>`;
+            }
+        });
+
+        const timeTaken = TOTAL_TIME - timeRemaining;
+        const m = Math.floor(timeTaken / 60);
+        const s = timeTaken % 60;
+        const percentage = Math.round((score / quizData.length) * 100);
+        
+        const statusBadge = document.getElementById('status-badge');
+        const resultGreeting = document.getElementById('result-greeting');
+        
+        // Pass Mark Logic: Show Certificate ONLY at 100%
+        if(percentage === 100) {
+            statusBadge.innerText = "OUTSTANDING";
+            statusBadge.className = "status-badge status-pass";
+            resultGreeting.innerText = "দুর্দান্ত পারফরম্যান্স,";
+            document.getElementById('download-btn-container').classList.remove('hidden');
+            
+            document.getElementById('cert-name').innerText = studentName;
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        } else {
+            statusBadge.innerText = "COMPLETED";
+            statusBadge.className = "status-badge status-fail";
+            resultGreeting.innerText = "পরীক্ষা সম্পন্ন হয়েছে,";
+            document.getElementById('download-btn-container').classList.add('hidden');
+        }
+        
+        document.getElementById('result-name-display').innerText = studentName;
+        document.getElementById('correct-answers-count').innerText = score;
+        document.getElementById('final-score-pct').innerText = percentage + "%";
+        document.getElementById('time-taken-display').innerText = `${m} মিনিট ${s} সেকেন্ড`;
+
+        // Anti-cheat display
+        if(cheatCount > 0) {
+            document.getElementById('cheat-count-display').style.display = "inline-block";
+            document.getElementById('cheat-times').innerText = cheatCount;
+        }
+
+        if (wrongAnswersCount > 0) {
+            document.getElementById('review-section').classList.remove('hidden');
+            document.getElementById('review-container').innerHTML = reviewHTML;
+        } else {
+            document.getElementById('review-section').classList.add('hidden');
+        }
+
+        saveToLeaderboard(studentName, percentage, timeTaken);
+        screenExam.classList.add('hidden');
+        screenResult.classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+
+    function downloadCertificate() {
+        const certObj = document.getElementById('certificate-wrapper');
+        certObj.style.left = '0';
+        certObj.style.zIndex = '-99';
+        
+        html2canvas(certObj, { scale: 2 }).then(canvas => {
+            let link = document.createElement('a');
+            link.download = studentName.replace(/\s+/g, '_') + '_IT_Support_Level_3_Set05.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            certObj.style.left = '-9999px';
+        });
+    }
+
+    function saveToLeaderboard(name, score, time) {
+        let lb = JSON.parse(localStorage.getItem('ITSupportLevel3_Set05_LB')) || [];
+        lb.push({ name, score, time });
+        localStorage.setItem('ITSupportLevel3_Set05_LB', JSON.stringify(lb));
+    }
+
+    function showLeaderboard() {
+        let lb = JSON.parse(localStorage.getItem('ITSupportLevel3_Set05_LB')) || [];
+        
+        lb.sort((a, b) => b.score - a.score || a.time - b.time);
+
+        const tbody = document.getElementById('leaderboard-body');
+        if (lb.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); font-weight: 600; padding: 2rem;">এখনো কেউ এই পরীক্ষাটি দেয়নি।</td></tr>`;
+        } else {
+            tbody.innerHTML = lb.map((entry, i) => `
+                <tr>
+                    <td><span style="background: #e2e8f0; padding: 6px 12px; border-radius: 20px; font-weight: 900; color: #475569;">#${i + 1}</span></td>
+                    <td style="font-weight: 800; color: #0f172a; font-size: clamp(0.95rem, 2vw, 1.1rem);">${entry.name}</td>
+                    <td><span style="color: var(--primary); font-weight: 900; font-size: clamp(1.1rem, 2.5vw, 1.25rem); background: #f0fdfa; padding: 4px 10px; border-radius: 8px;">${entry.score}%</span></td>
+                    <td style="color: #64748b; font-weight: 600;">${Math.floor(entry.time / 60)} মি ${entry.time % 60} সে</td>
+                </tr>
+            `).join('');
+        }
+
+        screenWelcome.classList.add('hidden');
+        screenResult.classList.add('hidden');
+        screenLeaderboard.classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
